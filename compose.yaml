@@ -1,0 +1,34 @@
+services:
+  db:
+    image: postgres:17
+    environment:
+      POSTGRES_DB: portfolio
+      POSTGRES_USER: portfolio
+      POSTGRES_PASSWORD: local-demo
+    volumes:
+      - data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U portfolio -d portfolio"]
+      interval: 2s
+      timeout: 3s
+      retries: 25
+  migrate:
+    build: .
+    command: ["--migrate"]
+    environment:
+      ConnectionStrings__Database: Host=db;Database=portfolio;Username=portfolio;Password=local-demo
+    depends_on:
+      db:
+        condition: service_healthy
+  app:
+    build: .
+    environment:
+      ConnectionStrings__Database: Host=db;Database=portfolio;Username=portfolio;Password=local-demo
+      ASPNETCORE_HTTP_PORTS: 8080
+    ports:
+      - "127.0.0.1:8081:8080"
+    depends_on:
+      migrate:
+        condition: service_completed_successfully
+volumes:
+  data:

@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Fluxo Claro</title>
+  <link rel="stylesheet" href="/style.css">
+  <script type="module" src="/app.js"></script>
+</head>
+<body>
+<main>
+  <header><h1>Fluxo Claro</h1><p>Acompanhe entradas, saídas e estornos em um único extrato.</p></header>
+  <section>
+  <h2>Período</h2>
+  <form id="filter">
+    <label>De <input id="from" type="date" required></label>
+    <label>Até <input id="to" type="date" required></label>
+    <button>Aplicar</button>
+  </form>
+  <div class="cards" style="margin-top: 1rem">
+    <article>Entradas <strong id="income">—</strong></article>
+    <article>Saídas <strong id="expense">—</strong></article>
+    <article>Saldo no intervalo <strong id="balance">—</strong></article>
+  </div>
+</section>
+<section>
+  <h2>Novo lançamento</h2>
+  <form id="create">
+    <label>Descrição <input name="memo" maxlength="120" required></label>
+    <label>Data <input name="day" type="date" min="2000-01-01" max="2100-12-31" required></label>
+    <label>Tipo <select name="kind"><option value="income">Entrada</option><option value="expense">Saída</option></select></label>
+    <label>Valor (R$) <input name="amount" inputmode="decimal" pattern="[0-9]{1,7}([,.][0-9]{1,2})?" placeholder="150,00" required></label>
+    <button>Registrar</button>
+  </form>
+</section>
+  <p id="message" role="status" aria-live="polite"></p>
+  <section>
+    <h2>Extrato</h2>
+    <div class="table">
+      <table aria-label="Extrato"><thead><tr><th scope="col">Data</th><th scope="col">Descrição</th><th scope="col">Valor</th><th scope="col">Ações</th></tr></thead><tbody id="rows"></tbody></table>
+    </div>
+    <p id="empty" hidden>Nenhum registro encontrado.</p>
+    <button id="more" class="secondary" hidden>Carregar mais</button>
+  </section>
+</main>
+</body>
+</html>
